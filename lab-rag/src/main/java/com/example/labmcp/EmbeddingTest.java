@@ -1,7 +1,6 @@
 package com.example.labmcp;
 
 import java.util.Arrays;
-
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
