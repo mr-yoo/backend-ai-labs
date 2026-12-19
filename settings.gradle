@@ -1,14 +1,11 @@
 rootProject.name = 'backend-ai-labs'
 
+include '0.hello-world'
+include '1.openai_api'
+include '1.openai_api_answer'
 include 'lab-mcp-0'
 include 'lab-mcp-1'
 include 'lab-rag'
 
-include 'lab01-hello-world'
-project(':lab01-hello-world').projectDir = file('week02/lab01-hello-world')
-
-include 'lab02-agent-design-review'
-project(':lab02-agent-design-review').projectDir = file('week02/lab02-agent-design-review')
-
+include '2.context'
 include 'lab03-insurance-operations-api'
-project(':lab03-insurance-operations-api').projectDir = file('week02/lab03-insurance-operations-api')

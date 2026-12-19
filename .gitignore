@@ -1,6 +1,22 @@
-# Gradle build output and local caches
-.gradle/
-build/
+# Gradle caches and build output (root and subprojects)
+**/.gradle/
+**/build/
 
-# Compiled Java classes
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Compiled files and logs
 *.class
+*.log
+out/
+
+# OS metadata
+.DS_Store
+Thumbs.db

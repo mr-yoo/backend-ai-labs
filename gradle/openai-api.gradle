@@ -1,0 +1,41 @@
+apply plugin: 'application'
+
+group = 'com.example'
+version = '0.0.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.openai:openai-java:4.117.0'
+}
+
+application {
+    mainClass = 'com.example.openai.Main'
+}
+
+tasks.named('run', JavaExec) {
+    workingDir rootProject.projectDir
+
+    def envFile = rootProject.file('.env')
+    if (envFile.isFile()) {
+        envFile.eachLine { line ->
+            def match = line =~ /^\s*(?:export\s+)?OPENAI_API_KEY\s*=\s*(.*?)\s*$/
+            if (match.matches()) {
+                def value = match[0][1].trim()
+                if ((value.startsWith('"') && value.endsWith('"')) ||
+                    (value.startsWith("'") && value.endsWith("'"))) {
+                    value = value.substring(1, value.length() - 1)
+                }
+                environment 'OPENAI_API_KEY', value
+            }
+        }
+    }
+}

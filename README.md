@@ -4,9 +4,8 @@
 
 ## Week 02
 
-- [Lab 01 — Spring Boot Hello World](week02/lab01-hello-world/README.md)
-- [Lab 02 — Insurance Premium API](week02/lab02-agent-design-review/README.md)
-- [Lab 03 — Insurance Operations API](week02/lab03-insurance-operations-api/README.md)
+- [Lab 02 — Insurance Premium API](2.context/README.md)
+- [Lab 03 — Insurance Operations API](lab03-insurance-operations-api/README.md)
 
 ## MCP 실습
 
@@ -15,13 +14,7 @@
 ## GitHub Codespaces / Dev Container
 
 1. 저장소의 **Code → Codespaces → Create codespace on main**을 선택한다.
-2. 저장소 루트에서 아래 명령을 실행한다.
-
-```bash
-./gradlew :lab01-hello-world:bootRun
-```
-
-3. 포트 8080을 열고 `/hello` 또는 `/swagger-ui.html` 경로를 확인한다.
+2. 저장소 루트에서 실행할 실습의 명령을 아래 빌드 안내에서 찾아 실행한다.
 
 개발 환경은 `.devcontainer/devcontainer.json`과 `.devcontainer/Dockerfile`에서 관리한다.
 Java 21, Gradle 8.14.3 및 VS Code의 Java·Gradle·JUnit 테스트 확장을 제공한다.
@@ -48,10 +41,10 @@ Windows 명령 프롬프트에서는 `./gradlew` 대신 `gradlew.bat`를 사용�
 ./gradlew :lab03-insurance-operations-api:bootRun
 ```
 
-세 실습의 기본 포트는 8080이다. 동시에 실행할 때는 다른 포트를 지정한다.
+Week 02 실습의 기본 포트는 8080이다. 두 실습을 동시에 실행할 때는 다른 포트를 지정한다.
 
 ```bash
-./gradlew :lab02-agent-design-review:bootRun --args='--server.port=8081'
+./gradlew :2.context:bootRun --args='--server.port=8081'
 ```
 
 Codespaces에서는 추가 포트도 전달해야 한다. 실행 JAR는 각 실습의 `build/libs/`에 생성된다.
@@ -69,7 +62,7 @@ Java 소스와 테스트에 Google 스타일(공백 2칸 들여쓰기)을 적용
 ./gradlew spotlessCheck
 
 # 특정 실습만 정렬
-./gradlew :lab02-agent-design-review:spotlessApply
+./gradlew :2.context:spotlessApply
 ```
 
 VS Code에서 **저장소 루트**를 열면 `.vscode/settings.json`에 따라 Java 파일 저장 시
@@ -91,7 +84,6 @@ Gradle의 `implementation` 의존성으로 SpringDoc WebMVC UI starter를 사용
 
 | 실습 | Spring Boot | SpringDoc OpenAPI |
 | --- | --- | --- |
-| Lab 01 | 3.4.4 | 2.8.6 |
 | Lab 02 / Lab 03 | 3.3.5 | 2.6.0 |
 
 버전은 [SpringDoc 공식 호환표](https://springdoc.org/v2/#_what_is_the_compatibility_matrix_of_springdoc_openapi_with_spring_boot)를 따른다.
@@ -113,7 +105,7 @@ JUnit 버전은 각 실습의 Spring Boot BOM으로 관리한다.
 ./gradlew test
 
 # 기존 보험료 계산 단위 테스트만 실행
-./gradlew :lab02-agent-design-review:test --tests '*PremiumServiceTest'
+./gradlew :2.context:test --tests '*PremiumServiceTest'
 
 ```
 
