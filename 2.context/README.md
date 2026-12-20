@@ -2,13 +2,20 @@
 
 보험 계약의 기본 보험료와 계약 조건에 따른 할인 금액을 계산하는 Spring Boot REST API.
 
-## 기술 스택
-- Java 21
-- Spring Boot 3.3.5
-- Gradle 8.14.3 (Wrapper)
-- JUnit 5
+## 실행 환경
 
-현재 계약 데이터는 애플리케이션 내부의 메모리 저장소에서 제공한다. 별도의 데이터베이스 설정은 필요하지 않다.
+- JDK 21
+- Gradle Wrapper 8.14.3 (`./gradlew`)
+- Spring Boot 3.3.5
+- 외부 데이터베이스 불필요: 계약 데이터는 인메모리로 제공한다.
+
+이 프로젝트는 REST API 실습용이며 MCP 서버나 MCP 클라이언트는 구성하지 않는다. SpringDoc은 API 문서와 Swagger UI를 제공하는 용도다.
+
+## 기술 스택
+
+- Spring Boot Web
+- SpringDoc OpenAPI 2.6.0
+- JUnit 5
 
 ## 주요 기능
 - 계약 ID 기반 보험료 조회
@@ -17,13 +24,24 @@
 
 ## 실행
 
-아래 Gradle 명령은 저장소 루트에서 실행한다.
+저장소 루트에서 실행한다. 애플리케이션은 기본 포트 `8080`을 사용한다.
+
 ```bash
-./gradlew :2.context:test
 ./gradlew :2.context:bootRun
 ```
 
+테스트 실행:
+
+```bash
+./gradlew :2.context:test
+```
+
 ## API
+
+### GET /
+
+브라우저에서 애플리케이션 루트 주소를 열면 `Hello World!`를 반환한다.
+
 ### GET /api/contracts/{id}/premium
 
 활성 계약의 보험료와 할인율을 조회한다.
@@ -78,15 +96,6 @@ src/test/java/com/shinhan/lab02/
 Codespaces에서는 전달된 포트 8080의 브라우저 주소 뒤에 위 경로를 붙인다.
 각 실습은 독립 실행하며, 동시에 실행할 때는 서로 다른 서버 포트를 사용한다.
 
-SpringDoc OpenAPI 2.6.0의 WebMVC UI starter를 사용한다.
-
 ## JUnit 5 테스트 환경
 
-`spring-boot-starter-test`, `junit-platform-launcher`, `useJUnitPlatform()`을 사용한다.
-저장소 루트에서 실행한다.
-
-```bash
-./gradlew :2.context:test
-```
-테스트는 이 실습의 `src/test/java`에 작성한다.
-보고서: `2.context/build/reports/tests/test/index.html`.
+테스트는 이 실습의 `src/test/java`에 작성한다. `spring-boot-starter-test`와 JUnit Platform을 사용한다. Gradle 테스트 보고서: `2.context/build/reports/tests/test/index.html`.

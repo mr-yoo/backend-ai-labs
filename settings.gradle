@@ -8,4 +8,5 @@ include 'lab-mcp-1'
 include 'lab-rag'
 
 include '2.context'
+include '3.log-analysis'
 include 'lab03-insurance-operations-api'

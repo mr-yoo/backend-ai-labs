@@ -20,3 +20,6 @@ out/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Local Superpowers runtime state
+.superpowers/

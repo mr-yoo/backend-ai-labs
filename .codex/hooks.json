@@ -1,11 +1,21 @@
 {
   "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/stop.sh"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "bash .codex/hooks/session-start.sh" 
+            "command": "bash .codex/hooks/debug-stdin.sh"
           }
         ]
       }

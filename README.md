@@ -1,11 +1,23 @@
 # Backend AI Labs
 
-5주 과정 백엔드 AI 개발 실습 저장소. Java 21과 Gradle 8.14.3을 사용하며, 각 실습은 별도 Spring Boot 애플리케이션으로 실행한다.
+2일 과정 백엔드 AI 개발 실습 저장소. Java 21과 Gradle 8.14.3을 사용하며, 각 실습은 별도 Spring Boot 애플리케이션으로 실행한다.
 
-## Week 02
+## 교육 과정
 
-- [Lab 02 — Insurance Premium API](2.context/README.md)
+### 1일차
+
+`0.xx`부터 `3`까지의 실습으로 구성한다.
+
+- [0. Hello World](0.hello-world/README.md)
+- [1. OpenAI API](1.openai_api/README.md)
+- [1. OpenAI API 답안](1.openai_api_answer/README.md)
+- [2. Context — Insurance Premium API](2.context/README.md)
+- [3. Log Analysis](3.log-analysis/README.md)
 - [Lab 03 — Insurance Operations API](lab03-insurance-operations-api/README.md)
+
+### 2일차
+
+교육 과정은 교체 예정입니다. **TBD**
 
 ## MCP 실습
 
@@ -41,7 +53,7 @@ Windows 명령 프롬프트에서는 `./gradlew` 대신 `gradlew.bat`를 사용�
 ./gradlew :lab03-insurance-operations-api:bootRun
 ```
 
-Week 02 실습의 기본 포트는 8080이다. 두 실습을 동시에 실행할 때는 다른 포트를 지정한다.
+1일차 실습의 기본 포트는 8080이다. 두 실습을 동시에 실행할 때는 다른 포트를 지정한다.
 
 ```bash
 ./gradlew :2.context:bootRun --args='--server.port=8081'

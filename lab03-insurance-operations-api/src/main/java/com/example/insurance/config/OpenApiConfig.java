@@ -14,6 +14,6 @@ public class OpenApiConfig {
             new Info()
                 .title("Insurance Operations API")
                 .version("1.0")
-                .description("Week 02 / lab03-insurance-operations-api REST API"));
+                .description("Day 1 / lab03-insurance-operations-api REST API"));
   }
 }

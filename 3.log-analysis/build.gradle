@@ -1,0 +1,20 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.shinhan.training'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'com.shinhan.loganalysis.Main'
+}

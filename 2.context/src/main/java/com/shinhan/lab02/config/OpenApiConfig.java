@@ -14,6 +14,6 @@ public class OpenApiConfig {
             new Info()
                 .title("Insurance Premium API")
                 .version("1.0")
-                .description("Week 02 / 2.context REST API"));
+                .description("Day 1 / 2.context REST API"));
   }
 }
