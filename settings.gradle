@@ -3,10 +3,11 @@ rootProject.name = 'backend-ai-labs'
 include '0.hello-world'
 include '1.openai_api'
 include '1.openai_api_answer'
-include 'lab-mcp-0'
-include 'lab-mcp-1'
-include 'lab-rag'
-
 include '2.context'
 include '3.log-analysis'
-include 'lab03-insurance-operations-api'
+include '4.agent'
+include '5.mcp-quarkus-adder'
+include '6.mcp-quarkus-premium'
+include '99.review'
+
+

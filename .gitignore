@@ -9,7 +9,6 @@
 
 # IDE metadata
 .idea/
-.vscode/
 *.iml
 
 # Compiled files and logs

@@ -1,0 +1,5 @@
+contract_id,product,region,monthly_premium,status
+C001,종신보험,서울,150000,유지
+C002,건강보험,경기,80000,유지
+C003,암보험,서울,50000,해지
+C004,건강보험,부산,120000,유지

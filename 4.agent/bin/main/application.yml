@@ -1,0 +1,3 @@
+scalar:
+  enabled: true
+  url: /v3/api-docs

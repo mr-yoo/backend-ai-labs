@@ -1,0 +1,78 @@
+{
+  "dataset": "api-spec-review-golden",
+  "version": 1,
+  "answers": [
+    {
+      "id": "contract-query-implementation",
+      "verdict": "Fail",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/controller/ContractController.java:9,32",
+          "issue": "명세는 GET /api/customers/{customerId}/contracts를 요구하지만, 구현은 /api/contracts/customer/{customerId} 경로를 노출합니다. 따라서 명세의 URL로 요청하면 일치하는 핸들러가 없습니다.",
+          "improvement": "컨트롤러 경로를 GET /api/customers/{customerId}/contracts에 맞추고 customerId 경로 변수를 처리하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:183-187; lab03-insurance-operations-api/src/main/java/com/example/insurance/error/ApiExceptionHandler.java:15-18",
+          "issue": "명세는 계약이 없을 때 회원 존재 여부와 관계없이 200과 빈 배열을 반환하도록 하지만, customerContracts가 먼저 customer(customerId)를 호출합니다. 회원이 없으면 NoSuchElementException이 발생하고 404로 응답합니다.",
+          "improvement": "계약 목록 조회에서 회원 존재 여부를 선행 검사하지 말고, 일치하는 계약이 없으면 빈 배열을 반환하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:169-177",
+          "issue": "명세 예시의 계약 항목에는 years와 preferredCustomer가 있지만, 구현이 반환하는 계약 객체에는 termYears, productCode, createdAt 등이 있고 years와 preferredCustomer는 없습니다.",
+          "improvement": "응답 계약 항목을 명세에 맞게 변환해 years와 preferredCustomer를 포함하고, 명세와 다른 필드는 API 계약에 맞춰 정리하세요."
+        }
+      ]
+    },
+    {
+      "id": "contract-change-implementation",
+      "verdict": "Fail",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/controller/ContractController.java:9,37-40",
+          "issue": "명세는 PATCH /api/customers/{customerId}/contracts/{contractId}/status를 요구하지만, 구현 경로는 PATCH /api/contracts/{id}/status이며 customerId 입력과 소유권 확인이 없습니다.",
+          "improvement": "명세 경로와 두 경로 변수를 구현하고, 계약의 customerId가 요청의 customerId와 일치하는지 확인하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:190-199",
+          "issue": "명세에서 허용하는 상태는 ACTIVE와 SUSPENDED뿐이지만, 구현은 CANCELLED도 허용합니다.",
+          "improvement": "허용 상태 집합에서 CANCELLED를 제거하고, 그 외 상태는 400으로 거부하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:169-177,199",
+          "issue": "명세의 변경 응답 예시에는 years와 preferredCustomer가 있지만, 구현은 termYears, productCode, createdAt 등을 포함한 저장 객체를 그대로 반환하며 두 필드를 제공하지 않습니다.",
+          "improvement": "변경 결과를 명세의 응답 형식으로 변환해 years와 preferredCustomer를 포함하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:247-250",
+          "issue": "명세는 SUSPENDED 상태 계약의 보험료 조회를 금지하지만, 보험료 계산 로직은 CANCELLED만 거부하므로 SUSPENDED 계약도 조회할 수 있습니다.",
+          "improvement": "보험료 계산 시 SUSPENDED 계약을 거부해 명세의 상태 정책을 적용하세요."
+        }
+      ]
+    },
+    {
+      "id": "contract-change-allowed-statuses",
+      "verdict": "Fail",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/controller/ContractController.java:9,37-40",
+          "issue": "명세는 PATCH /api/customers/{customerId}/contracts/{contractId}/status를 요구하지만, 구현 경로는 PATCH /api/contracts/{id}/status이며 customerId 입력과 소유권 확인이 없습니다.",
+          "improvement": "명세 경로와 두 경로 변수를 구현하고, 계약의 customerId가 요청의 customerId와 일치하는지 확인하세요."
+        },
+        {
+          "severity": "major",
+          "location": "lab03-insurance-operations-api/src/main/java/com/example/insurance/service/InsuranceOperationsService.java:190-199",
+          "issue": "명세에서 허용하는 상태는 ACTIVE와 SUSPENDED뿐이지만, 구현은 CANCELLED도 허용합니다.",
+          "improvement": "허용 상태 집합에서 CANCELLED를 제거하고, 그 외 상태는 400으로 거부하세요."
+        }
+      ]
+    }
+  ]
+}

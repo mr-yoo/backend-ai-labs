@@ -8,5 +8,8 @@
     "editor.insertSpaces": true,
     "editor.detectIndentation": false,
     "spotlessGradle.format.enable": true
-  }
+  },
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.gradle.buildServer.enabled": "off"
 }
